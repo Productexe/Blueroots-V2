@@ -22,7 +22,7 @@ export default function Dashboard() {
       <div className="flex h-screen w-full">
         <AppSidebar role="campaign_manager" />
         <div className="flex flex-col flex-1 overflow-hidden">
-          <header className="flex items-center justify-between p-4 border-b">
+          <header className="flex items-center justify-between gap-4 p-4 border-b">
             <div className="flex items-center gap-4">
               <SidebarTrigger data-testid="button-sidebar-toggle" />
               <div>

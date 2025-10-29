@@ -14,10 +14,10 @@ interface StatCardProps {
 export default function StatCard({ label, value, icon: Icon, trend }: StatCardProps) {
   return (
     <Card className="p-6">
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between gap-4">
         <div className="flex-1">
           <p className="text-sm text-muted-foreground">{label}</p>
-          <p className="text-3xl font-semibold mt-2">{value}</p>
+          <p className="text-3xl font-semibold mt-2" data-testid={`stat-value-${label.toLowerCase().replace(/\s+/g, '-')}`}>{value}</p>
           {trend && (
             <div className="flex items-center gap-1 mt-2">
               <span className={`text-sm ${trend.positive ? 'text-green-600' : 'text-red-600'}`}>

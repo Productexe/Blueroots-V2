@@ -59,16 +59,17 @@ export default function PublicCampaign() {
           <Card className="overflow-hidden">
             <div className="flex flex-col md:flex-row">
               {campaign.imageUrl && (
-                <div className="w-full md:w-96 h-64">
+                <div className="w-full md:w-96 h-64 relative">
                   <img
                     src={campaign.imageUrl}
                     alt={campaign.title}
                     className="w-full h-full object-cover"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20" />
                 </div>
               )}
               <div className="flex-1 p-6">
-                <div className="flex items-start justify-between mb-4">
+                <div className="flex items-start justify-between gap-4 mb-4">
                   <div>
                     <h1 className="text-3xl font-bold mb-2">{campaign.title}</h1>
                     <div className="flex items-center gap-3 mb-2">
@@ -78,7 +79,7 @@ export default function PublicCampaign() {
                       </span>
                     </div>
                   </div>
-                  <Button variant="outline" size="icon" data-testid="button-share">
+                  <Button variant="outline" size="icon" data-testid="button-share" className="hover-elevate active-elevate-2">
                     <Share2 className="w-4 h-4" />
                   </Button>
                 </div>
@@ -87,24 +88,24 @@ export default function PublicCampaign() {
 
                 <div className="space-y-3">
                   <div>
-                    <div className="flex justify-between text-sm mb-2">
-                      <span className="font-semibold text-2xl">${campaign.raisedAmount.toLocaleString()}</span>
-                      <span className="text-muted-foreground">of ${campaign.goalAmount.toLocaleString()} goal</span>
+                    <div className="flex justify-between gap-4 text-sm mb-2">
+                      <span className="font-semibold text-2xl" data-testid="text-raised-amount">${campaign.raisedAmount.toLocaleString()}</span>
+                      <span className="text-muted-foreground" data-testid="text-goal-amount">of ${campaign.goalAmount.toLocaleString()} goal</span>
                     </div>
                     <Progress value={progress} className="h-3" />
                   </div>
 
                   <div className="flex items-center gap-6 text-sm">
                     <div>
-                      <span className="font-semibold">{campaign.donorCount}</span>
+                      <span className="font-semibold" data-testid="text-donor-count">{campaign.donorCount}</span>
                       <span className="text-muted-foreground"> donors</span>
                     </div>
                     <div>
-                      <span className="font-semibold">{Math.round(progress)}%</span>
+                      <span className="font-semibold" data-testid="text-progress-percent">{Math.round(progress)}%</span>
                       <span className="text-muted-foreground"> funded</span>
                     </div>
                     <div>
-                      <span className="font-semibold">{daysLeft > 0 ? daysLeft : 0}</span>
+                      <span className="font-semibold" data-testid="text-days-remaining">{daysLeft > 0 ? daysLeft : 0}</span>
                       <span className="text-muted-foreground"> days left</span>
                     </div>
                   </div>
