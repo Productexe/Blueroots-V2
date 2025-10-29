@@ -2,6 +2,7 @@ import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/AppSidebar';
 import StatCard from '@/components/StatCard';
 import DonationChart from '@/components/DonationChart';
+import ThemeToggle from '@/components/ThemeToggle';
 import { DollarSign, Users, Flag, AlertCircle } from 'lucide-react';
 import { mockAdminStats, mockDonationTrends } from '@/lib/mockData';
 import { Card } from '@/components/ui/card';
@@ -36,6 +37,7 @@ export default function AdminDashboard() {
                 <p className="text-sm text-muted-foreground">System overview and management</p>
               </div>
             </div>
+            <ThemeToggle />
           </header>
           <main className="flex-1 overflow-y-auto p-6">
             <div className="max-w-7xl mx-auto space-y-6">

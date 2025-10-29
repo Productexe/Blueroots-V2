@@ -1,13 +1,15 @@
 import { Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarHeader, SidebarFooter } from '@/components/ui/sidebar';
 import { LayoutDashboard, Flag, DollarSign, FileCheck, Users, FlagTriangleRight, LogOut, Settings } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
+import { getUserRole } from '@/lib/subdomain';
 
 interface AppSidebarProps {
-  role: 'campaign_manager' | 'admin';
+  role?: 'campaign_manager' | 'admin';
 }
 
-export default function AppSidebar({ role }: AppSidebarProps) {
+export default function AppSidebar({ role: propRole }: AppSidebarProps) {
   const [location] = useLocation();
+  const role = propRole || getUserRole();
 
   const campaignManagerItems = [
     { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
@@ -17,10 +19,10 @@ export default function AppSidebar({ role }: AppSidebarProps) {
   ];
 
   const adminItems = [
-    { title: 'Dashboard', url: '/admin/dashboard', icon: LayoutDashboard },
-    { title: 'Users', url: '/admin/users', icon: Users },
-    { title: 'Campaigns', url: '/admin/campaigns', icon: FlagTriangleRight },
-    { title: 'Withdrawals', url: '/admin/withdrawals', icon: DollarSign },
+    { title: 'Dashboard', url: '/dashboard', icon: LayoutDashboard },
+    { title: 'Users', url: '/users', icon: Users },
+    { title: 'Campaigns', url: '/campaigns', icon: FlagTriangleRight },
+    { title: 'Withdrawals', url: '/withdrawals', icon: DollarSign },
   ];
 
   const items = role === 'admin' ? adminItems : campaignManagerItems;

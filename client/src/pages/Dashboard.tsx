@@ -3,6 +3,7 @@ import AppSidebar from '@/components/AppSidebar';
 import StatCard from '@/components/StatCard';
 import DonationChart from '@/components/DonationChart';
 import DonorTable from '@/components/DonorTable';
+import ThemeToggle from '@/components/ThemeToggle';
 import { DollarSign, Users, TrendingUp, Calendar } from 'lucide-react';
 import { mockCampaignManagerStats, mockDonationTrends, mockDonors } from '@/lib/mockData';
 import { Button } from '@/components/ui/button';
@@ -29,10 +30,13 @@ export default function Dashboard() {
                 <p className="text-sm text-muted-foreground">Welcome back! Here's your campaign overview</p>
               </div>
             </div>
-            <Button variant="outline" data-testid="button-export">
-              <Download className="w-4 h-4 mr-2" />
-              Export Report
-            </Button>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <Button variant="outline" data-testid="button-export">
+                <Download className="w-4 h-4 mr-2" />
+                Export Report
+              </Button>
+            </div>
           </header>
           <main className="flex-1 overflow-y-auto p-6">
             <div className="max-w-7xl mx-auto space-y-6">

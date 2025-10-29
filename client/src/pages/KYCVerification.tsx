@@ -1,5 +1,6 @@
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/AppSidebar';
+import ThemeToggle from '@/components/ThemeToggle';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -56,10 +57,13 @@ export default function KYCVerification() {
                 <p className="text-sm text-muted-foreground">Complete your identity verification</p>
               </div>
             </div>
-            <Badge className={statusConfig[kycStatus].bg}>
-              <StatusIcon className="w-4 h-4 mr-1" />
-              {statusConfig[kycStatus].label}
-            </Badge>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <Badge className={statusConfig[kycStatus].bg}>
+                <StatusIcon className="w-4 h-4 mr-1" />
+                {statusConfig[kycStatus].label}
+              </Badge>
+            </div>
           </header>
           <main className="flex-1 overflow-y-auto p-6">
             <div className="max-w-3xl mx-auto">

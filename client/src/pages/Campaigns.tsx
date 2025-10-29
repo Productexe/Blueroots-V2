@@ -1,6 +1,7 @@
 import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/AppSidebar';
 import CampaignCard from '@/components/CampaignCard';
+import ThemeToggle from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { Plus } from 'lucide-react';
 import { mockCampaigns } from '@/lib/mockData';
@@ -31,14 +32,17 @@ export default function Campaigns() {
                 <p className="text-sm text-muted-foreground">Manage your fundraising campaigns</p>
               </div>
             </div>
-            <Button
-              onClick={() => setLocation('/campaigns/new')}
-              disabled={!kycApproved}
-              data-testid="button-create-campaign"
-            >
-              <Plus className="w-4 h-4 mr-2" />
-              Create Campaign
-            </Button>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <Button
+                onClick={() => setLocation('/campaigns/new')}
+                disabled={!kycApproved}
+                data-testid="button-create-campaign"
+              >
+                <Plus className="w-4 h-4 mr-2" />
+                Create Campaign
+              </Button>
+            </div>
           </header>
           <main className="flex-1 overflow-y-auto p-6">
             <div className="max-w-7xl mx-auto space-y-6">
